@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiza’s K-Pop Scrapbook 💖</title>
+
+<style>
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6ff, #ffc9e8, #c5b8ff, #a6e3ff);
+    overflow-x: hidden;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: #ff9bf0;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+nav button {
+    background: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #7a1da5;
+    transition: 0.3s;
+}
+nav button:hover { background: #ffcdfa; transform: scale(1.05); }
+
+.page { display: none; padding: 40px; animation: fadeIn 0.8s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    color: white;
+    background: linear-gradient(135deg, #ff91e3, #a06bff);
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    border-radius: 0 0 40px 40px;
+    position: relative;
+}
+
+.neon-name {
+    font-size: 4rem;
+    font-weight: 800;
+    animation: neonGlow 2s infinite alternate;
+}
+@keyframes neonGlow {
+    from { text-shadow: 0 0 15px #ff55ff, 0 0 25px #ff8dff; }
+    to { text-shadow: 0 0 25px #ff2fff, 0 0 40px #ff9dff; }
+}
+
+.sticker {
+    position: absolute;
+    width: 70px;
+    opacity: 0.8;
+    animation: float 4s ease-in-out infinite alternate;
+}
+@keyframes float { from { transform: translateY(0px); } to { transform: translateY(-15px); } }
+
+.section-title { font-size: 2.6rem; text-align: center; margin: 30px 0; color: #6c2d81; font-weight: 700; text-shadow: 0 2px 8px #ffd0ff; }
+
+.photo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.polaroid {
+    width: 260px;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+    transition: 0.4s;
+    position: relative;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.06); }
+.polaroid img { width: 100%; border-radius: 10px; height: 300px; object-fit: cover; }
+
+.reasons-box, .memory-box, .letter-box {
+    background: #ffffffc7;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.reasons-box ul { list-style: "💗 "; padding: 0 20px; }
+
+.memory-box p {
+    background: #fff0f5;
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    margin: 15px 0;
+}
+
+.letter-box {
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    font-family: 'Cursive', 'Poppins', sans-serif;
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #ff6ec7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+footer {
+    padding: 40px;
+    text-align: center;
+    background: #9b55ff;
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 60px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgm" loop autoplay>
+    <source src="emotional-piano-music-256262.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">Pause Music</button>
+
+<script>
+function toggleMusic() {
+    const m = document.getElementById('bgm');
+    const btn = document.querySelector('.music-btn');
+    if (m.paused) { m.play(); btn.textContent="Pause Music"; } 
+    else { m.pause(); btn.textContent="Play Music"; }
+}
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.style.display='none');
+    document.getElementById(pageId).style.display='block';
+}
+</script>
+
+<!-- NAVIGATION -->
+<nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('photos')">Photos</button>
+    <button onclick="showPage('reasons')">Reasons</button>
+    <button onclick="showPage('memories')">Memories</button>
+    <button onclick="showPage('letter')">Letter</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page" id="home" style="display:block;">
+    <div class="hero">
+        <h1 class="neon-name">Fiza ✨</h1>
+        <p>💖 Fiza is a bright, cheerful, and magical friend who lights up every room she enters. Her laughter is contagious, her kindness knows no bounds, and her energy makes every moment feel like a scene from a  musicial video. She’s thoughtful, fun, and always there to support and inspire, turning ordinary days into unforgettable memories. Simply put, Fiza is one-of-a-kind — a friend who makes life sweeter just by being herself. 🌸✨</p>
+        <img src="f5.jpeg" class="sticker" style="left:20px; top:20px;">
+        <img src="f6.jpeg" class="sticker" style="right:30px; top:70px;">
+    </div>
+</div>
+
+<!-- PHOTOS PAGE -->
+<div class="page" id="photos">
+    <h2 class="section-title">Fiza’s Beautiful Moments 💖📸</h2>
+    <div class="photo-grid">
+        <div class="polaroid"><img src="f1.jpeg"></div>
+        <div class="polaroid"><img src="f2.jpeg"></div>
+        <div class="polaroid"><img src="f3.jpeg"></div>
+        <div class="polaroid"><img src="f4.jpeg"></div>
+    </div>
+</div>
+
+<!-- REASONS PAGE -->
+<div class="page" id="reasons">
+    <h2 class="section-title">Why Fiza Is My Best Friend 💖</h2>
+    <div class="reasons-box">
+        <ul>
+            <li>💗 She makes me laugh nonstop — even on my gloomiest days! ✨</li>
+            <li>🌸 She listens and understands everything I say, no judgment. 💌</li>
+            <li>💖 She cheers me on like I’m the main character of a K-pop MV. 🎤</li>
+            <li>⭐ I can trust her with anything — my secrets are safe with Fiza. 💎</li>
+            <li>🌈 She notices the little things that make me feel special. 💕</li>
+            <li>💫 She’s always there for me — through ups, downs, and everything. 🌸</li>
+            <li>✨ Her energy is magical — just being around her makes life brighter. 🌟</li>
+            <li>💌 She turns ordinary moments into memories I’ll never forget. 🎶</li>
+            <li>💖 She truly gets me — Fiza is one of a kind, my forever bestie. 💜</li>
+        </ul>
+    </div>
+</div>
+
+<!-- MEMORIES PAGE -->
+<div class="page" id="memories">
+    <h2 class="section-title">Memories With Fiza ✨</h2>
+    <div class="memory-box">
+        <p>🌸 Every moment with Fiza feels like a K-pop MV scene — full of smiles and sparkles.</p>
+        <p>💗 From silly laughs to deep conversations, every memory is unforgettable.</p>
+        <p>🎶 We’ve shared songs, dances, and all the cute little things that make life fun.</p>
+        <p>✨ Even simple moments become magical just because Fiza is there.</p>
+        <p>💖 I’m grateful for every memory we’ve made together — and all the ones yet to come!</p>
+    </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div class="page" id="letter">
+    <h2 class="section-title">A Letter Just For Fiza 💌</h2>
+    <div class="letter-box">
+        <p>Dear Fiza,</p>
+        <p>You remember when we had our first conversations on ur robitic exibitation </p>
+        <p>From the moment we became friends, you’ve brightened my world in ways I can’t even describe. 🌸</p>
+        <p>Your laughter is like my favorite song, your kindness is like a warm hug, and your energy makes every day feel like a K-pop stage full of sparkles. ✨💗</p>
+        <p>I treasure every memory we’ve made together — the silly jokes, the late-night talks, the fun dances, and even the quiet moments. Each one is a highlight in my life, just like a music video full of love and magic. 🎶🌈</p>
+        <p>Thank you for being the amazing, thoughtful, and magical person you are. You make everything brighter just by being you. 💖</p>
+        <p>Always remember: You are loved, you are special, and you are my forever best friend. 🌟💜</p>
+        <p>With all my love and sparkles,</p>
+        <p>Your Friend ✨</p>
+    </div>
+</div>
+
+<footer>
+    Made with love for Fiza — the girl who deserves an entire galaxy 🌙💖
+</footer>
+
+</body>
+</html>
